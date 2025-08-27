@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moumen ZwD — موقع شخصي ملف واحد</title>
+  <meta name="description" content="موقع احترافي بملف واحد، سريع وجذاب مع تنقل بين الصفحات بدون إعادة تحميل." />
+  <style>
+    /* ====== Reset & Base ====== */
+    *, *::before, *::after { box-sizing: border-box; }
+    :root{
+      --bg-1:#0b1220; --bg-2:#0e1730; --bg-3:#0b0f1a;
+      --card:#121a2b; --card-2:#17233b;
+      --txt:#e9eefc; --muted:#a9b4d6; --brand:#6ee7ff; --accent:#a78bfa; --ok:#34d399; --warn:#f59e0b;
+      --glass: rgba(255,255,255,.06); --stroke: rgba(255,255,255,.08);
+      --radius: 22px; --radius-sm: 14px; --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; font-family: "Cairo", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--txt); background: radial-gradient(1200px 700px at 80% -10%, #1e2a5a33, transparent),
+                          radial-gradient(900px 600px at -10% 20%, #00e1ff22, transparent),
+                          linear-gradient(180deg, var(--bg-1), var(--bg-3));
+      overflow-x:hidden;
+    }
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width:100%; display:block; }/* ====== Particles Background ====== */
+#fx { position: fixed; inset:0; z-index:0; pointer-events:none; opacity:.5; }
+
+/* ====== Layout ====== */
+.container{ width:min(1150px, 92vw); margin-inline:auto; }
+header{
+  position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+  background:linear-gradient(180deg, rgba(8,12,22,.9), rgba(8,12,22,.6));
+  border-bottom:1px solid var(--stroke);
+}
+.nav{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; }
+.brand{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px; }
+.logo{ width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#00e5ff,#7c4dff); display:grid; place-items:center; box-shadow:inset 0 0 20px #ffffff33, 0 8px 24px #00000055; }
+.logo span{ font-size:18px; }
+.nav-links{ display:flex; flex-wrap:wrap; gap:8px; }
+.btn, .chip{ border:1px solid var(--stroke); background:var(--glass); color:var(--txt); padding:10px 14px; border-radius:14px; display:inline-flex; align-items:center; gap:8px; transition:.25s ease; cursor:pointer; }
+.btn:hover{ transform:translateY(-2px); box-shadow:0 10px 30px #00000055; }
+.btn.primary{ background:linear-gradient(135deg, #00e5ff33, #7c4dff33); border-color:#7c4dff55; }
+
+main{ position:relative; z-index:1; }
+
+/* ====== Pages (SPA) ====== */
+.page{ display:none; opacity:0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+.page.active{ display:block; opacity:1; transform:none; }
+
+/* ====== Hero ====== */
+.hero{ padding:44px 0 24px; display:grid; grid-template-columns:1.1fr .9fr; gap:22px; align-items:center; }
+.hero-card{ background:linear-gradient(180deg, #0f1830cc, #0a0f1ecc); border:1px solid var(--stroke); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.glow{ position:absolute; inset:auto auto -30% -20%; width:420px; height:420px; filter:blur(60px); background:radial-gradient(circle at 30% 30%, #00e5ff55, transparent 60%), radial-gradient(circle at 70% 60%, #7c4dff55, transparent 60%); opacity:.7; }
+.title{ font-size: clamp(28px, 3.2vw, 48px); line-height:1.15; margin:0 0 10px; }
+.lead{ color:var(--muted); font-size:clamp(14px, 2.1vw, 18px); margin:0 0 18px; }
+.cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+
+.stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+.stat{ background:linear-gradient(180deg, #101a30, #0c1528); border:1px solid var(--stroke); border-radius:var(--radius-sm); padding:16px; text-align:center; }
+.stat b{ font-size:20px; }
+.stat small{ display:block; color:var(--muted); margin-top:6px; }
+
+/* ====== Cards Grid ====== */
+.grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+.card{ background:linear-gradient(180deg, #101a30, #0b1222); border:1px solid var(--stroke); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card h3{ margin:4px 0 8px; font-size:18px; }
+.card p{ margin:0; color:var(--muted); font-size:14px; }
+.tag{ font-size:12px; color:#dbeafe; background:#1e293b; padding:6px 10px; border-radius:12px; border:1px solid var(--stroke); display:inline-block; }
+
+/* ====== Contact ====== */
+.contact-wrap{ display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; }
+.form{ background:linear-gradient(180deg, #101a30, #0b1222); border:1px solid var(--stroke); border-radius:var(--radius); padding:18px; }
+.field{ display:grid; gap:6px; margin:10px 0; }
+label{ font-size:14px; color:#c7d2fe; }
+input, textarea{ background:#0b1220; border:1px solid var(--stroke); border-radius:12px; padding:12px 14px; color:var(--txt); font-family:inherit; }
+textarea{ min-height:110px; resize:vertical; }
+
+/* ====== Footer ====== */
+footer{ border-top:1px solid var(--stroke); margin-top:30px; padding:18px 0 60px; color:var(--muted); }
+
+/* ====== Floating Action Buttons ====== */
+.fab{ position: fixed; inset:auto 12px 12px auto; display:flex; flex-direction:column; gap:10px; z-index:60; }
+.fab a{ width:52px; height:52px; border-radius:16px; display:grid; place-items:center; background:var(--glass); border:1px solid var(--stroke); box-shadow:var(--shadow); }
+
+/* ====== Responsive ====== */
+@media (max-width: 980px){
+  .hero{ grid-template-columns:1fr; }
+  .stats{ grid-template-columns:repeat(3, 1fr); }
+  .grid{ grid-template-columns:1fr 1fr; }
+  .contact-wrap{ grid-template-columns:1fr; }
+}
+@media (max-width: 640px){
+  .nav{ padding:10px 0; }
+  .grid{ grid-template-columns:1fr; }
+  .cta .btn{ width:100%; justify-content:center; }
+}
+
+  </style>
+  <!-- Google Font (optional; يمكن حذفها إن رغبت) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="fx"></canvas>  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="logo" aria-hidden="true"><span>Zw</span></div>
+        <div>
+          <div style="font-size:16px">Moumen <span style="color:var(--brand)">ZwD</span></div>
+          <small style="color:var(--muted)">مطور واجهات | أفكار تبهـر 👑</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="btn" href="#projects">المشاريع</a>
+        <a class="btn" href="#game">تجربة اللعبة</a>
+        <a class="btn" href="#app">تجربة التطبيق</a>
+        <a class="btn" href="#about">من أنا</a>
+        <a class="btn primary" href="#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>  <main class="container">
+    <!-- ====== HOME ====== -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="glow"></div>
+          <h1 class="title">مرحباً! أنا <span style="color:var(--brand)">Moumen ZwD</span> — أصنع تجارب ويب تبهِر وتُقنع.</h1>
+          <p class="lead">هذا الموقع ملف واحد فقط، لكنه يحتوي عدة صفحات سريعة بدون إعادة تحميل. اختر ما تريد بالأسفل وشاهد السحر ✨</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">🚀 زيارة المشروع</a>
+            <a class="btn" href="#game">🎮 تجربة اللعبة</a>
+            <a class="btn" href="#app">📱 تجربة التطبيق</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>+20</b><small>مكوّن واجهة احترافي</small></div>
+          <div class="stat"><b>ملف واحد</b><small>تنقل فوري بين الصفحات</small></div>
+          <div class="stat"><b>+100%</b><small>جاهزية للجوال</small></div>
+        </div>
+      </div><div class="grid">
+    <article class="card">
+      <span class="tag">واجهة أنيقة</span>
+      <h3>تصميم زجاجي حديث (Glassmorphism)</h3>
+      <p>شفافية ناعمة، ظلال عميقة، وتدرجات ضوئية تمنح إحساساً بالفخامة.</p>
+    </article>
+    <article class="card">
+      <span class="tag">سرعة</span>
+      <h3>تنقل فوري بين الصفحات</h3>
+      <p>يتم التبديل محلياً دون أي إعادة تحميل — تجربة سلسة للمستخدم.</p>
+    </article>
+    <article class="card">
+      <span class="tag">تخصيص</span>
+      <h3>سهل التحرير</h3>
+      <p>كل شيء هنا في ملف واحد فقط. غيّر النصوص والروابط كما تريد.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ====== PROJECTS ====== -->
+<section id="projects" class="page">
+  <h2 class="title">🚀 مشاريعي المختارة</h2>
+  <p class="lead">اضغط على أي بطاقة لاستعراضه داخل النافذة أو افتحه في تبويب جديد.</p>
+
+  <div class="grid" id="projectsGrid">
+    <!-- بطاقات يتم حقنها عبر JS أسفل الصفحة لتسهيل التعديل -->
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>تلميح تعديل سريع</h3>
+    <p>استبدل روابط المشاريع في المصفوفة <code>PROJECTS</code> بأسفل الملف بروابطك الحقيقية.
+      يمكنك كذلك رفع صور مصغّرة إن رغبت.</p>
+  </div>
+</section>
+
+<!-- ====== GAME ====== -->
+<section id="game" class="page">
+  <h2 class="title">🎮 تجربة اللعبة (Mini Game)</h2>
+  <p class="lead">لعبة صغيرة داخلية لإبهار الزوار — احذر العوائق واجمع النقاط!</p>
+  <div class="card" style="padding:0; overflow:hidden">
+    <canvas id="gameCanvas" width="900" height="360" style="width:100%;height:auto;display:block;background:#0c1424"></canvas>
+  </div>
+  <div class="cta" style="margin-top:14px">
+    <button class="btn" id="gameStart">بدء / إعادة</button>
+    <span class="chip">النقاط: <b id="score">0</b></span>
+  </div>
+</section>
+
+<!-- ====== APP ====== -->
+<section id="app" class="page">
+  <h2 class="title">📱 تجربة التطبيق</h2>
+  <p class="lead">نموذج تطبيق مهام بسيط بذاكرة محلية (LocalStorage) داخل الموقع.</p>
+  <div class="contact-wrap">
+    <div class="form">
+      <div class="field"><label>أضف مهمة</label><input id="todoInput" placeholder="اكتب مهمتك ثم اضغط إضافة" /></div>
+      <div class="cta"><button class="btn" id="addTodo">إضافة</button><button class="btn" id="clearTodos">مسح الكل</button></div>
+      <ul id="todoList" style="list-style:none; padding:0; margin-top:10px; display:grid; gap:8px"></ul>
+    </div>
+    <div class="card">
+      <h3>كيف يعمل؟</h3>
+      <p>كل مهمة تُحفظ في متصفحك فقط. يمكنك تجربة الإضافة والحذف والسحب لإعادة الترتيب على الجوال.</p>
+      <p class="lead">هذا مثال داخل موقع ملف واحد يثبت قوة الواجهات الحديثة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ABOUT ====== -->
+<section id="about" class="page">
+  <h2 class="title">👋 من أنا</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>نبذة</h3>
+      <p>أنا <b>Moumen ZwD</b>، أصنع مواقع وتطبيقات ويب سريعة وجذابة بتجربة مستخدم راقية.</p>
+    </div>
+    <div class="card">
+      <h3>مهارات</h3>
+      <p>HTML • CSS • JavaScript • تصميم واجهات • تحسين الأداء • SPA • LocalStorage • Canvas</p>
+    </div>
+    <div class="card">
+      <h3>مميزات مفضّلة</h3>
+      <p>زجاجية، ظلال ناعمة، حركات دقيقة، وألوان متوهجة تمنح الانطباع الاحترافي المطلوب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact" class="page">
+  <h2 class="title">📞 تواصل معي</h2>
+  <div class="contact-wrap">
+    <div class="form">
+      <div class="field"><label>الاسم</label><input id="cName" placeholder="اسمك" /></div>
+      <div class="field"><label>البريد</label><input id="cEmail" placeholder="بريدك" type="email" /></div>
+      <div class="field"><label>الرسالة</label><textarea id="cMsg" placeholder="اكتب رسالتك"></textarea></div>
+      <div class="cta"><button class="btn primary" id="sendMsg">إرسال (وهمي)</button><span id="sendState" class="chip" style="display:none"></span></div>
+    </div>
+    <div class="card">
+      <h3>معلومات مباشرة</h3>
+      <p>هاتف: <a href="tel:0667956540" class="tag">0667956540</a></p>
+      <p>بريد: <a href="mailto:zzwad61@gmail.com" class="tag" id="copyEmail">zzwad61@gmail.com</a></p>
+      <p>فيسبوك: <a href="https://m.facebook.com/" target="_blank" rel="noopener" class="tag">صفحة فيسبوك</a></p>
+      <p style="color:var(--muted)">يمكنك تعديل هذه البيانات بسرعة داخل الشيفرة.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="container">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+    <small>© <span id="year"></span> Moumen ZwD. كل الحقوق محفوظة.</small>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <a class="chip" href="#home">الصفحة الرئيسية</a>
+      <a class="chip" href="#projects">المشاريع</a>
+      <a class="chip" href="#game">اللعبة</a>
+      <a class="chip" href="#app">التطبيق</a>
+      <a class="chip" href="#contact">تواصل</a>
+    </div>
+  </div>
+</footer>
+
+  </main>  <!-- أزرار سريعة عائمة -->  <div class="fab">
+    <a title="اتصال" href="tel:0667956540">📞</a>
+    <a title="بريد" href="mailto:zzwad61@gmail.com">✉️</a>
+    <a title="فيسبوك" href="https://m.facebook.com/" target="_blank" rel="noopener">📘</a>
+  </div>  <script>
+    /* ====== SPA Router (رواتر بسيط بالهاش) ====== */
+    const pages = [...document.querySelectorAll('.page')].reduce((acc,el)=>{acc[el.id]=el;return acc},{});
+    function showPage(id){
+      Object.values(pages).forEach(p=>p.classList.remove('active'));
+      (pages[id]||pages.home).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    window.addEventListener('hashchange', ()=> showPage(location.hash.slice(1)));
+    showPage(location.hash.slice(1)||'home');
+
+    /* ====== Dynamic Year ====== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ====== Projects Data (عدّل الروابط هنا) ====== */
+    const PROJECTS = [
+      { title:'لوحة مهام تفاعلية', desc:'إدارة مهام مع سحب وإفلات وتخزين محلي.', url:'https://example.com/project-1', embed:'https://example.com' },
+      { title:'متجر واجهات مصغّر', desc:'قائمة منتجات بواجهة سريعة.', url:'https://example.com/project-2', embed:'https://example.com' },
+      { title:'مقال تقني بصري', desc:'عرض جميل للمحتوى التقني.', url:'https://example.com/project-3', embed:'https://example.com' },
+      { title:'صفحة هبوط خرافية', desc:'تحويل زوار إلى عملاء.', url:'https://example.com/project-4', embed:'https://example.com' },
+      { title:'معرض صور أنيق', desc:'تخطيط شبكي مع تأثيرات.', url:'https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.gridraw.net/ar/%3Fsrsltid%3DAfmBOoqJjqY4QjOOmY6qXgSmV-dH4FHdhrUt_qnYiA4Zg2NCyPcNb65U&ved=2ahUKEwi64L72op-PAxWjVaQEHRiaMUoQFnoECB0QAQ&usg=AOvVaw0f4H1lrthvxvqs6PaIMGKG', embed:'https://example.com' },
+      { title:'API واجهة بسيطة', desc:'استهلاك بيانات وعرضها.', url:'https://example.com/project-6', embed:'https://example.com' },
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    function renderProjects(){
+      grid.innerHTML = '';
+      PROJECTS.forEach((p,i)=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <span class="tag">مشروع ${i+1}</span>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="cta" style="margin-top:10px">
+            <a class="btn" target="_blank" rel="noopener" href="${p.url}">فتح في تبويب جديد</a>
+            <button class="btn" data-embed="${p.embed}">معاينة داخلية</button>
+          </div>
+        `;
+        card.querySelector('[data-embed]').addEventListener('click', (e)=>{
+          const src = e.currentTarget.dataset.embed;
+          openEmbed(src, p.title);
+        });
+        grid.appendChild(card);
+      })
+    }
+    renderProjects();
+
+    // نافذة معاينة داخلية بسيطة
+    function openEmbed(src, title){
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:100;background:#0008;display:grid;place-items:center;padding:16px';
+      const modal = document.createElement('div');
+      modal.style.cssText = 'width:min(1000px, 96vw); height:min(700px, 86vh); background:#0b1220; border:1px solid var(--stroke); border-radius:20px; overflow:hidden; box-shadow:0 30px 100px #0009; display:flex; flex-direction:column';
+      modal.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--stroke); background:#0f1830">
+          <b>${title}</b>
+          <button class="btn" id="closeEmbed">إغلاق</button>
+        </div>
+        <iframe src="${src}" style="flex:1; border:0"></iframe>
+      `;
+      wrap.appendChild(modal);
+      document.body.appendChild(wrap);
+      wrap.addEventListener('click', (e)=>{ if(e.target===wrap) wrap.remove(); });
+      modal.querySelector('#closeEmbed').addEventListener('click', ()=> wrap.remove());
+    }
+
+    /* ====== Mini Game (Runner بسيط) ====== */
+    const cvs = document.getElementById('gameCanvas');
+    const ctx = cvs.getContext('2d');
+    let hero, obstacles, running, score, speed, lastTime;
+
+    function resetGame(){
+      hero = {x:80, y:cvs.height-70, w:32, h:32, vy:0, onGround:true};
+      obstacles = [];
+      running = false; score = 0; speed = 4; lastTime = 0;
+      drawGame();
+      document.getElementById('score').textContent = score;
+    }
+    function spawn(){
+      const h = 20 + Math.random()*40;
+      obstacles.push({x:cvs.width+20, y:cvs.height-h-20, w: 20+Math.random()*30, h});
+    }
+    function drawGame(){
+      ctx.clearRect(0,0,cvs.width,cvs.height);
+      // أرض
+      ctx.fillStyle = '#091326'; ctx.fillRect(0,0,cvs.width,cvs.height);
+      ctx.fillStyle = '#0f203f'; ctx.fillRect(0,cvs.height-20,cvs.width,20);
+      // بطل
+      ctx.fillStyle = '#7c4dff'; ctx.fillRect(hero.x, hero.y, hero.w, hero.h);
+      // عوائق
+      ctx.fillStyle = '#00e5ff'; obstacles.forEach(o=> ctx.fillRect(o.x,o.y,o.w,o.h));
+      // نقاط
+      ctx.fillStyle = '#e9eefc'; ctx.font = '16px Cairo'; ctx.fillText('النقاط: '+score, 12, 24);
+    }
+    function step(ts){
+      if(!running){ drawGame(); return; }
+      const dt = Math.min(32, ts - lastTime); lastTime = ts;
+      // جاذبية
+      hero.vy += 0.8; hero.y += hero.vy; if(hero.y > cvs.height-70){ hero.y = cvs.height-70; hero.vy = 0; hero.onGround = true; }
+      // عوائق
+      if(Math.random() < 0.02) spawn();
+      obstacles.forEach(o=> o.x -= speed);
+      // تصادم
+      obstacles = obstacles.filter(o=> o.x+o.w>0);
+      for(const o of obstacles){
+        if(hero.x < o.x+o.w && hero.x+hero.w > o.x && hero.y < o.y+o.h && hero.y+hero.h > o.y){
+          running = false; speed = 0; openEmbed('about:blank', 'انتهت اللعبة — نقاطك: '+score); break;
+        }
+      }
+      // نقاط وسرعة
+      score += 1; speed += 0.001; document.getElementById('score').textContent = score;
+      drawGame(); requestAnimationFrame(step);
+    }
+    function jump(){ if(hero.onGround){ hero.vy = -12; hero.onGround = false; } }
+    document.getElementById('gameStart').addEventListener('click', ()=>{ resetGame(); running = true; lastTime = performance.now(); requestAnimationFrame(step); });
+    document.addEventListener('keydown', e=>{ if(e.code==='Space') jump(); });
+    cvs.addEventListener('pointerdown', jump);
+    resetGame();
+
+    /* ====== Todo App ====== */
+    const todoInput = document.getElementById('todoInput');
+    const todoList = document.getElementById('todoList');
+    function getTodos(){ try{ return JSON.parse(localStorage.getItem('todos')||'[]'); }catch{return[];} }
+    function setTodos(arr){ localStorage.setItem('todos', JSON.stringify(arr)); }
+    function renderTodos(){
+      const todos = getTodos();
+      todoList.innerHTML='';
+      todos.forEach((t,i)=>{
+        const li = document.createElement('li');
+        li.style.cssText='display:flex;align-items:center;gap:8px; background:#0f1830; border:1px solid var(--stroke); padding:10px 12px; border-radius:12px;';
+        li.draggable = true;
+        li.innerHTML = `<input type="checkbox" ${t.done?'checked':''} /> <span style="flex:1; ${t.done?'text-decoration:line-through;color:var(--muted)':''}">${t.text}</span> <button class="btn" aria-label="delete">حذف</button>`;
+        li.querySelector('input').addEventListener('change', (e)=>{ const arr = getTodos(); arr[i].done = e.target.checked; setTodos(arr); renderTodos(); });
+        li.querySelector('button').addEventListener('click', ()=>{ const arr = getTodos(); arr.splice(i,1); setTodos(arr); renderTodos(); });
+        li.addEventListener('dragstart', e=> e.dataTransfer.setData('text/plain', i));
+        li.addEventListener('dragover', e=> e.preventDefault());
+        li.addEventListener('drop', e=>{ e.preventDefault(); const from = +e.dataTransfer.getData('text/plain'); const arr = getTodos(); const item = arr.splice(from,1)[0]; arr.splice(i,0,item); setTodos(arr); renderTodos(); });
+        todoList.appendChild(li);
+      })
+    }
+    document.getElementById('addTodo').addEventListener('click', ()=>{
+      const val = (todoInput.value||'').trim(); if(!val) return; const arr = getTodos(); arr.push({text:val, done:false}); setTodos(arr); todoInput.value=''; renderTodos();
+    });
+    document.getElementById('clearTodos').addEventListener('click', ()=>{ setTodos([]); renderTodos(); });
+    renderTodos();
+
+    /* ====== Contact (وهمي) ====== */
+    document.getElementById('sendMsg').addEventListener('click', ()=>{
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg = document.getElementById('cMsg').value.trim();
+      const state = document.getElementById('sendState');
+      if(!name || !email || !msg){ state.textContent = 'أكمل الحقول أولاً'; state.style.display='inline-flex'; return; }
+      state.textContent = 'تم إرسال رسالتك (محاكاة) ✅'; state.style.display='inline-flex';
+    });
+
+    // نسخ البريد بسرعة
+    document.getElementById('copyEmail').addEventListener('click', async (e)=>{
+      e.preventDefault();
+      try{ await navigator.clipboard.writeText('zzwad61@gmail.com'); e.target.textContent='نسخ ✔'; setTimeout(()=> e.target.textContent='zzwad61@gmail.com', 1200);}catch{ location.href = e.target.href; }
+    });
+
+    /* ====== Background Particles ====== */
+    const FX = document.getElementById('fx');
+    const fxc = FX.getContext('2d');
+    let W, H, P=[]; function resize(){ W=FX.width=innerWidth; H=FX.height=innerHeight; }
+    addEventListener('resize', resize); resize();
+    for(let i=0;i<70;i++){ P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1+Math.random()*2}); }
+    function fx(){
+      fxc.clearRect(0,0,W,H); fxc.globalAlpha=.8; for(const p of P){
+        p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
+        fxc.beginPath(); fxc.arc(p.x,p.y,p.r,0,Math.PI*2); fxc.fillStyle = 'rgba(110,231,255,.35)'; fxc.fill();
+      }
+      requestAnimationFrame(fx);
+    } fx();
+  </script></body>
+</html>
